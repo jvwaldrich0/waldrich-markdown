@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+cmake_minimum_required(VERSION 3.24)
+project(vitro-markdown VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(APP_ID io.github.jvwaldrich0.VitroMarkdown)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg DBus Network Widgets LinguistTools)
+find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6WindowSystem REQUIRED)
+find_package(KF6SyntaxHighlighting REQUIRED)
+find_package(md4c CONFIG REQUIRED) # 0.6 or later, for the footnotes
+include(GNUInstallDirs)
+qt_standard_project_setup(REQUIRES 6.9 I18N_TRANSLATED_LANGUAGES pt es)
+
+file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
+set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set(CORE src/book.h src/book.cpp src/files.h src/files.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/images.h src/images.cpp
+    src/colors.h src/colors.cpp src/reader.h src/reader.cpp src/mark.h src/mark.cpp src/page.h src/page.cpp src/access.h src/access.cpp)
+set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus Qt6::Network KF6::WindowSystem KF6::SyntaxHighlighting md4c::md4c)
+
+qt_add_executable(vitro-markdown src/main.cpp)
+qt_add_qml_module(vitro-markdown URI VitroMarkdown
+    SOURCES ${CORE} src/frame.h src/frame.cpp
+    QML_FILES ${QML_FILES})
+target_include_directories(vitro-markdown PRIVATE src)
+target_compile_definitions(vitro-markdown PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
+target_compile_options(vitro-markdown PRIVATE -Wall -Wextra)
+target_link_libraries(vitro-markdown PRIVATE ${LIBS} Qt6::Widgets)
+qt_add_resources(vitro-markdown "icon" PREFIX "/" BASE data FILES data/icon.svg)
+qt_add_translations(TARGETS vitro-markdown TS_FILES i18n/vitro-markdown_pt.ts i18n/vitro-markdown_es.ts RESOURCE_PREFIX /i18n)
+
+if(TARGET Qt6::Test)
+    enable_testing()
+    qt_add_executable(tst_markdown EXCLUDE_FROM_ALL tests/tst_markdown.cpp ${CORE})
+    target_include_directories(tst_markdown PRIVATE src)
+    target_compile_options(tst_markdown PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_markdown PRIVATE ${LIBS} Qt6::Test)
+    add_test(NAME markdown COMMAND tst_markdown)
+    set_tests_properties(markdown PROPERTIES TIMEOUT 180 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
+configure_file(data/vitro-markdown.desktop.in ${APP_ID}.desktop @ONLY)
+install(TARGETS vitro-markdown)
+install(FILES ${CMAKE_BINARY_DIR}/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME ${APP_ID}.svg)
