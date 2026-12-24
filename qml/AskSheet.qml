@@ -48,8 +48,8 @@ Sheet {
     }
     Words { text: sheet.warning; color: Theme.warning }
     buttons: [
-        PillButton { id: no; text: qsTr("Cancel"); onClicked: sheet.dismiss(); KeyNavigation.right: third.visible ? third : end },
+        PillButton { id: end; text: sheet.yes; primary: true; danger: sheet.harmful; onClicked: { sheet.open = false; sheet.done(); } KeyNavigation.left: third.visible ? third : no },
         PillButton { id: third; visible: sheet.other !== ""; danger: sheet.otherHarmful; text: sheet.other; onClicked: { sheet.open = false; sheet.otherwise(); } KeyNavigation.left: no; KeyNavigation.right: end },
-        PillButton { id: end; text: sheet.yes; primary: true; danger: sheet.harmful; onClicked: { sheet.open = false; sheet.done(); } KeyNavigation.left: third.visible ? third : no }
+        PillButton { id: no; text: qsTr("Cancel"); onClicked: sheet.dismiss(); KeyNavigation.right: third.visible ? third : end }
     ]
 }

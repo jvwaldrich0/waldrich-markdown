@@ -890,6 +890,7 @@ void Page::paint(QPainter *painter)
 
     const int from = selectionStart(), to = selectionEnd();
     for (const Seen &seen : std::as_const(m_seen)) {
+        painter->setPen(Qt::NoPen); // the block before it wrote its letters
         const Block &b = m_book->blocks[seen.block];
         const Laid &laid = *seen.laid;
         const qreal dx = -shift(seen.block, laid);
@@ -928,7 +929,6 @@ void Page::paint(QPainter *painter)
             drawGlyph(painter, look.glyph, QRectF(laid.left, std::round(seen.y + laid.pieces[0]->y + (row - side) / 2), side, side), look.color);
         }
         if (b.kind == Block::Rule) {
-            painter->setPen(Qt::NoPen);
             painter->setBrush(line);
             painter->drawRect(QRectF(laid.left, std::round(seen.y + laid.outer + m_em * 0.45), laid.width, 1));
             continue;

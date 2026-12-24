@@ -48,7 +48,7 @@ Item {
         id: card
         anchors.centerIn: parent
         width: Math.min(sheet.cardWidth, sheet.width - 32)
-        height: Math.min(sheet.height - 32, head.height + column.height + (row.visibleChildren.length ? 32 + 16 : 0) + 20 + 14 + 20)
+        height: Math.min(sheet.height - 32, head.height + column.height + (row.visibleChildren.length ? row.height + 16 : 0) + 20 + 14 + 20)
         radius: 20
         opacity: sheet.shown
         scale: 0.95 + 0.05 * sheet.shown
@@ -108,9 +108,10 @@ Item {
             width: parent.width - 40
             spacing: 10
         }
-        Row {
+        Flow { // the last one is at the right, and what has no room goes below
             id: row
-            anchors { right: parent.right; rightMargin: 20; bottom: parent.bottom; bottomMargin: 20 }
+            anchors { left: parent.left; leftMargin: 20; right: parent.right; rightMargin: 20; bottom: parent.bottom; bottomMargin: 20 }
+            layoutDirection: Qt.RightToLeft
             spacing: 8
         }
     }
