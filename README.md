@@ -68,6 +68,10 @@ A document of 10 MB scrolls at 60 frames per second or more with software render
 - The list of recent documents is in `~/.config/vitro-markdown`. "Forget these" in that list empties it.
 - From a terminal: `vitro-markdown 'notes.md#a-heading'` opens it there.
 
+### Dynamic Island
+
+The search of [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/53), not in a release yet.
+
 ## Not here
 
 Editing, printing, tabs, plugins, drawn formulas and diagrams, more than one document in a window, and files on the network through KIO. Okular prints, and Obsidian has the others.
