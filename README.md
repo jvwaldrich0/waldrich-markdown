@@ -68,9 +68,9 @@ A document of 10 MB scrolls at 60 frames per second or more with software render
 - The list of recent documents is in `~/.config/waldrich-markdown`. "Forget these" in that list empties it.
 - From a terminal: `waldrich-markdown 'notes.md#a-heading'` opens it there.
 
-### Dynamic Island
+### Waldrich Island
 
-The search of [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/53), not in a release yet.
+The search of [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/53), not in a release yet.
 
 ## Not here
 
