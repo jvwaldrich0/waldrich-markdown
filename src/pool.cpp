@@ -52,7 +52,7 @@ Pool::Worker *Pool::start()
         ends[1] = other;
     }
     posix_spawn_file_actions_adddup2(&actions, ends[1], Decoder::Socket);
-    char name[] = "vitro-markdown", flag[] = "--decoder";
+    char name[] = "waldrich-markdown", flag[] = "--decoder";
     char *arguments[] = {name, flag, nullptr};
     auto worker = std::make_unique<Worker>();
     const int wrong = posix_spawn(&worker->pid, "/proc/self/exe", &actions, nullptr, arguments, environ);

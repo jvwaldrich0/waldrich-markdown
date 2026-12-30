@@ -1053,8 +1053,8 @@ int main(int argc, char *argv[])
     QStandardPaths::setTestModeEnabled(true);
     QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
     QGuiApplication app(argc, argv);
-    QCoreApplication::setOrganizationName(u"vitro-markdown-test"_s);
-    QCoreApplication::setApplicationName(u"vitro-markdown-test"_s);
+    QCoreApplication::setOrganizationName(u"waldrich-markdown-test"_s);
+    QCoreApplication::setApplicationName(u"waldrich-markdown-test"_s);
     TestMarkdown tests;
     return QTest::qExec(&tests, argc, argv);
 }

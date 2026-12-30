@@ -1,17 +1,17 @@
 # No MimeType on purpose: where no default was chosen, the last one to be installed would become it
 [Desktop Entry]
 Type=Application
-Name=Vitro Markdown
+Name=Markdown
 GenericName=Markdown reader
 GenericName[es]=Lector de Markdown
 GenericName[pt]=Leitor de Markdown
 Comment=Read Markdown documents and notes
 Comment[es]=Lee documentos y notas en Markdown
 Comment[pt]=Leia documentos e notas em Markdown
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-markdown %f
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/waldrich-markdown %f
 Icon=@APP_ID@
 Terminal=false
 StartupNotify=true
-StartupWMClass=vitro-markdown
+StartupWMClass=waldrich-markdown
 Categories=Qt;KDE;Office;Viewer;
-Keywords=markdown;md;readme;notes;reader;vitro;leitor;nota;documento;lector;
+Keywords=markdown;md;readme;notes;reader;waldrich;leitor;nota;documento;lector;

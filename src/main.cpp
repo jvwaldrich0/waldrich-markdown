@@ -21,15 +21,15 @@ int main(int argc, char *argv[])
         return Decoder::run(argc, argv);
 
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-markdown"_s);
-    app.setApplicationName(u"vitro-markdown"_s);
+    app.setOrganizationName(u"waldrich-markdown"_s);
+    app.setApplicationName(u"waldrich-markdown"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Markdown"_s);
+    app.setApplicationDisplayName(u"Markdown"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator translator;
-    if (translator.load(QLocale(), u"vitro-markdown"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-markdown"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
         QQmlApplicationEngine engine;
         QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
         engine.setInitialProperties({{u"reader"_s, QVariant::fromValue(&reader)}});
-        engine.loadFromModule("VitroMarkdown", "Main");
+        engine.loadFromModule("WaldrichMarkdown", "Main");
         result = engine.rootObjects().isEmpty() ? 1 : app.exec();
     }
     if (!reader.finish(300)) { // a document that takes long to read doesn't hold the end

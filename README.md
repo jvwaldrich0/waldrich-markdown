@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Markdown
+# Waldrich Markdown
 
 **A reader for Markdown that opens nothing behind your back, in dark and light glass, for KDE Plasma 6.**
 
@@ -15,13 +15,13 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro) and [Vitro Notepad](https://github.com/jvwaldrich0/vitro-notepad). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro) and [Waldrich Notepad](https://github.com/jvwaldrich0/waldrich-notepad). It works with any Plasma theme, and follows your colors and accent.
 
 - **GitHub's Markdown**: tables, task lists, footnotes, callouts, and code in more than 300 languages, with a button to copy it.
 - **Notes too**: `[[links]]` and `![[images]]` are looked for in the vault, the repository or the folder of the document. The properties at the start are a small table.
 - **Contents at the side**, find, back and forward, and zoom.
 - **It follows the file**: when another program saves it, you see the new version at the same place.
-- **An edit button** opens it in [Vitro Notepad](https://github.com/jvwaldrich0/vitro-notepad), at the line you are reading, or in your editor for text.
+- **An edit button** opens it in [Waldrich Notepad](https://github.com/jvwaldrich0/waldrich-notepad), at the line you are reading, or in your editor for text.
 - **Big documents**: 50 MB open in half a second, and scroll like small ones.
 - **Any width**: a narrow window has everything too.
 
@@ -41,7 +41,7 @@ The tests check each of these, with a server that counts who comes, and with tho
 
 Measured against Okular 26.12 and Obsidian 1.15.1 (reading view), one after the other in the same virtual screen, without a graphics card, from the start of the program to the text on the screen:
 
-| | Vitro Markdown | Okular | Obsidian |
+| | Waldrich Markdown | Okular | Obsidian |
 |---|---|---|---|
 | Start, 13 KB | 0.14 s | 0.36 s | 0.64 s |
 | Start, 1 MB | 0.16 s | 1.0 s | 0.8 s |
@@ -65,12 +65,12 @@ A document of 10 MB scrolls at 60 frames per second or more with software render
 - Animated images show their first frame.
 - Code wraps instead of scrolling sideways. Tables that are wider than the window scroll with `Shift` + mouse wheel.
 - An absolute symbolic link may count as another disk, and then it asks.
-- The list of recent documents is in `~/.config/vitro-markdown`. "Forget these" in that list empties it.
-- From a terminal: `vitro-markdown 'notes.md#a-heading'` opens it there.
+- The list of recent documents is in `~/.config/waldrich-markdown`. "Forget these" in that list empties it.
+- From a terminal: `waldrich-markdown 'notes.md#a-heading'` opens it there.
 
-### Dynamic Island
+### Waldrich Island
 
-The search of [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/53), not in a release yet.
+The search of [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/53), not in a release yet.
 
 ## Not here
 
@@ -82,15 +82,15 @@ You need Qt 6.9 or later, KWindowSystem 6, KSyntaxHighlighting 6, MD4C 0.6, CMak
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem syntax-highlighting md4c
-git clone https://github.com/jvwaldrich0/vitro-markdown
-cd vitro-markdown
+git clone https://github.com/jvwaldrich0/waldrich-markdown
+cd waldrich-markdown
 ./install.sh
 ```
 
 It installs for your user only, in `~/.local`. **What opens your Markdown files stays as it is.** So that this is true even where no default was ever chosen, the app doesn't announce itself for any type: open documents from its window, by dragging, or with "Open with" and "Other application" in Dolphin. To make it the default:
 
 ```sh
-xdg-mime default io.github.jvwaldrich0.VitroMarkdown.desktop text/markdown
+xdg-mime default lu.waldrich.Markdown.desktop text/markdown
 ```
 
 `./install.sh --remove` takes it out, and leaves the preferences.

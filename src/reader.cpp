@@ -432,9 +432,9 @@ void Reader::openEditor()
 {
     if (m_path.isEmpty())
         return;
-    QString notepad = QStandardPaths::findExecutable(u"vitro-notepad"_s);
+    QString notepad = QStandardPaths::findExecutable(u"waldrich-notepad"_s);
     if (notepad.isEmpty())
-        notepad = QStandardPaths::findExecutable(u"vitro-notepad"_s, {QDir::homePath() + u"/.local/bin"_s});
+        notepad = QStandardPaths::findExecutable(u"waldrich-notepad"_s, {QDir::homePath() + u"/.local/bin"_s});
     if (!notepad.isEmpty()) { // at the line that is read now
         QFile file(m_path);
         const int line = m_book && file.open(QFile::ReadOnly) ? Book::lineAt(file.readAll(), m_book->blocks[qMin(size_t(place.block), m_book->blocks.size() - 1)].source) : 1;
