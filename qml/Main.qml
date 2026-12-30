@@ -21,7 +21,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: (some ? reader.title + " — " : "") + "Vitro Markdown"
+    title: (some ? reader.title + " — " : "") + "Markdown"
     visible: true
     width: 1000
     height: 760
@@ -193,7 +193,7 @@ Window {
         width: Math.min(implicitWidth, room)
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideMiddle
-        text: window.some ? window.reader.title : "Vitro Markdown"
+        text: window.some ? window.reader.title : "Markdown"
         textFormat: Text.PlainText
         color: Theme.text
         font { pixelSize: 13; weight: Font.DemiBold }

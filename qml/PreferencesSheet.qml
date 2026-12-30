@@ -7,7 +7,7 @@ Sheet {
     glyph: "settings"
     light: true
     title: qsTr("Preferences")
-    subtitle: "Vitro Markdown " + Qt.application.version
+    subtitle: "Markdown " + Qt.application.version
     component Choice: Item {
         property string text
         default property alias content: end.data

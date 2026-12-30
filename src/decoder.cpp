@@ -136,7 +136,7 @@ bool confine()
 static int share(const QImage &image, About &about)
 {
     const qint64 size = image.sizeInBytes();
-    const int fd = memfd_create("vitro-markdown", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+    const int fd = memfd_create("waldrich-markdown", MFD_CLOEXEC | MFD_ALLOW_SEALING);
     if (fd < 0)
         return -1;
     void *memory = ftruncate(fd, size) ? MAP_FAILED : mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);

@@ -110,7 +110,7 @@ void Images::load(const std::shared_ptr<One> &one, const Book::Image &from, QSiz
             const qsizetype comma = address.path.indexOf(u',');
             const QString about = address.path.first(qMax<qsizetype>(0, comma));
             const QByteArray given = address.path.sliced(comma + 1).toLatin1(), bytes = about.endsWith(";base64"_L1, Qt::CaseInsensitive) ? QByteArray::fromBase64(QByteArray::fromPercentEncoding(given)) : QByteArray::fromPercentEncoding(given);
-            file.fd = memfd_create("vitro-markdown", MFD_CLOEXEC);
+            file.fd = memfd_create("waldrich-markdown", MFD_CLOEXEC);
             if (file.fd >= 0 && ::write(file.fd, bytes.constData(), bytes.size()) == bytes.size())
                 lseek(file.fd, 0, SEEK_SET);
         } else {
@@ -179,7 +179,7 @@ void Images::fetch(const std::shared_ptr<One> &one, const QString &address, QSiz
     connect(reply, &QNetworkReply::finished, this, [this, reply, one, box] {
         reply->deleteLater();
         const QByteArray bytes = reply->error() ? QByteArray() : reply->readAll();
-        const int fd = bytes.isEmpty() ? -1 : memfd_create("vitro-markdown", MFD_CLOEXEC);
+        const int fd = bytes.isEmpty() ? -1 : memfd_create("waldrich-markdown", MFD_CLOEXEC);
         if (fd >= 0 && ::write(fd, bytes.constData(), bytes.size()) == bytes.size()) {
             lseek(fd, 0, SEEK_SET);
             decode(one, fd, box);
