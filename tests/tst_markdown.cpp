@@ -967,6 +967,16 @@ private Q_SLOTS:
         QTRY_COMPARE(desk.reader.title(), u"two.md"_s);
         const QStringList recent = QSettings().value(u"recent"_s).toStringList();
         QCOMPARE(recent, (QStringList{at("two.md"), at("one.md")}));
+        QCOMPARE(QSettings().value(u"recentTimes"_s).toStringList().size(), 2);
+        desk.reader.setRemembers(false); // what was there is forgotten too
+        QVERIFY(desk.open(at("one.md")));
+        QVERIFY(QSettings().value(u"recent"_s).toStringList().isEmpty() && !QSettings().contains(u"recentTimes"_s));
+        desk.reader.setRemembers(true);
+        Reader other; // another window
+        other.openPath(at("two.md"));
+        QTRY_COMPARE(QSettings().value(u"recent"_s).toStringList(), QStringList{at("two.md")});
+        QVERIFY(desk.open(at("two.md")) && desk.open(at("one.md")));
+        QCOMPARE(QSettings().value(u"recent"_s).toStringList(), (QStringList{at("one.md"), at("two.md")}));
         desk.reader.forgetRecent();
         QVERIFY(QSettings().value(u"recent"_s).toStringList().isEmpty());
     }

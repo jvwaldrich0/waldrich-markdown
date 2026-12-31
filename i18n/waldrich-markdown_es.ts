@@ -397,6 +397,11 @@
         <translation>Preguntar antes de abrir una página web</translation>
     </message>
     <message>
+        <location filename="../qml/PreferencesSheet.qml" line="21"/>
+        <source>Remember recent documents</source>
+        <translation>Recordar los documentos recientes</translation>
+    </message>
+    <message>
         <location filename="../qml/PreferencesSheet.qml" line="22"/>
         <source>Size of the letters</source>
         <translation>Tamaño de las letras</translation>

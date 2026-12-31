@@ -5,6 +5,7 @@
 #include <QClipboard>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
@@ -42,7 +43,7 @@ QVariant Outline::data(const QModelIndex &index, int role) const
 Reader::Reader(QObject *parent)
     : QObject(parent)
 {
-    m_recent = QSettings().value("recent"_L1).toStringList();
+    readRecent();
     m_threads.setMaxThreadCount(4); // one that is given up may still be on its way
     m_check.setSingleShot(true);
     m_check.setInterval(150);
@@ -151,10 +152,9 @@ void Reader::load(const QString &path, Why why, const QString &part, Place wante
                     watch();
                     return;
                 }
-                if (m_recent.removeAll(path)) {
-                    QSettings().setValue("recent"_L1, m_recent);
-                    Q_EMIT recentChanged();
-                }
+                readRecent();
+                if (m_recent.removeAll(path))
+                    keepRecent();
                 Q_EMIT unopened(QFileInfo(path).fileName(), read.error);
                 return;
             }
@@ -304,18 +304,56 @@ void Reader::seen(int block)
 
 void Reader::remember(const QString &path)
 {
+    if (!remembers())
+        return;
+    readRecent();
     m_recent.removeAll(path);
     m_recent.prepend(path);
     m_recent = m_recent.first(qMin<qsizetype>(15, m_recent.size()));
-    QSettings().setValue("recent"_L1, m_recent);
+    m_times.insert(path, QDateTime::currentSecsSinceEpoch());
+    keepRecent();
+}
+
+// Before each change: another window may have added to them, or forgotten them.
+void Reader::readRecent()
+{
+    const QSettings settings;
+    m_recent = settings.value("recent"_L1).toStringList();
+    const QStringList times = settings.value("recentTimes"_L1).toStringList();
+    for (int i = 0; i < m_recent.size(); ++i)
+        m_times.insert(m_recent[i], times.value(i).toLongLong());
+}
+
+void Reader::keepRecent()
+{
+    QStringList times;
+    for (const QString &path : std::as_const(m_recent))
+        times << QString::number(m_times.value(path));
+    QSettings settings;
+    settings.setValue("recent"_L1, m_recent);
+    settings.setValue("recentTimes"_L1, times);
     Q_EMIT recentChanged();
 }
 
 void Reader::forgetRecent()
 {
     m_recent.clear();
-    QSettings().remove("recent"_L1);
+    m_times.clear();
+    QSettings settings;
+    settings.remove("recent"_L1);
+    settings.remove("recentTimes"_L1);
     Q_EMIT recentChanged();
+}
+
+bool Reader::remembers() const
+{
+    return QSettings().value("remember"_L1, true).toBool();
+}
+
+void Reader::setRemembers(bool on)
+{
+    QSettings().setValue("remember"_L1, on);
+    on ? Q_EMIT recentChanged() : forgetRecent();
 }
 
 QUrl Reader::folder() const

@@ -66,11 +66,8 @@ A document of 10 MB scrolls at 60 frames per second or more with software render
 - Code wraps instead of scrolling sideways. Tables that are wider than the window scroll with `Shift` + mouse wheel.
 - An absolute symbolic link may count as another disk, and then it asks.
 - The list of recent documents is in `~/.config/waldrich-markdown`. "Forget these" in that list empties it.
+- **Recent documents are found in Plasma's search**, by name, and in what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md). The window doesn't have to be open: a process without one answers, and ends 10 seconds after the last question. It reads only the list, never the files. *Preferences → Remember recent documents* turns the list off, and with it these results.
 - From a terminal: `waldrich-markdown 'notes.md#a-heading'` opens it there.
-
-### Waldrich Island
-
-The search of [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) finds the documents you read last and opens them here. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/53), not in a release yet.
 
 ## Not here
 
@@ -121,7 +118,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12.
 - The tests open hostile documents and images, change, replace and delete the file while it is open, and count connections, in three locales. They also passed with the address and undefined behaviour checks of the compiler.
 - Not tried: a file dragged onto the window, a real network folder, a real touchpad, a real graphics card, a screen reader, right-to-left text beyond simple lines.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_markdown && ctest --test-dir build`.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target waldrich-markdown tst_markdown tst_look tst_answers && ctest --test-dir build`. `tst_answers` is there when KRunner is.
 
 ## License
 
