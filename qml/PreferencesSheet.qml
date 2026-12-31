@@ -18,6 +18,7 @@ Sheet {
     }
     Choice { text: qsTr("Text as wide as the window"); Toggle { label: parent.parent.text; on: sheet.app.full; onToggled: on => sheet.app.full = on } }
     Choice { text: qsTr("Ask before a web page opens"); Toggle { label: parent.parent.text; on: sheet.app.asks; onToggled: on => sheet.app.asks = on } }
+    Choice { text: qsTr("Remember recent documents"); Toggle { label: parent.parent.text; on: sheet.app.reader.remembers; onToggled: on => sheet.app.reader.remembers = on } }
     Choice {
         text: qsTr("Size of the letters")
         GlyphButton { glyph: "remove"; label: qsTr("Smaller"); onClicked: sheet.app.zoom(-1) }

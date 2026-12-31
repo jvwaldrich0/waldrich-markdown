@@ -2,6 +2,7 @@
 #include "access.h"
 #include "decoder.h"
 #include "reader.h"
+#include "recent.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -15,10 +16,22 @@
 
 using namespace Qt::StringLiterals;
 
+// waldrich-markdown --service: answers the search of the desktop, without a window. The bus starts it.
+static int serve(int argc, char **argv)
+{
+    QCoreApplication app(argc, argv);
+    app.setOrganizationName(u"waldrich-markdown"_s);
+    app.setApplicationName(u"waldrich-markdown"_s);
+    RecentFiles files;
+    return Answers(&files, QStringLiteral(APP_ID)).serve(QStringLiteral(APP_ID ".Search"));
+}
+
 int main(int argc, char *argv[])
 {
     if (argc == 2 && !qstrcmp(argv[1], "--decoder"))
         return Decoder::run(argc, argv);
+    if (argc == 2 && !qstrcmp(argv[1], "--service"))
+        return serve(argc, argv);
 
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
     app.setOrganizationName(u"waldrich-markdown"_s);

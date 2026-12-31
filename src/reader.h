@@ -47,6 +47,7 @@ class Reader : public QObject
     Q_PROPERTY(bool canBack READ canBack NOTIFY pathChanged)
     Q_PROPERTY(bool canForward READ canForward NOTIFY pathChanged)
     Q_PROPERTY(QStringList recent MEMBER m_recent NOTIFY recentChanged)
+    Q_PROPERTY(bool remembers READ remembers WRITE setRemembers NOTIFY recentChanged) // the recent ones, which the search of the desktop finds too
     Q_PROPERTY(int blocked READ blocked NOTIFY blockedChanged) // images that wait for permission
     Q_PROPERTY(Outline *outline READ outline CONSTANT)
     Q_PROPERTY(int section MEMBER m_section NOTIFY sectionChanged) // the heading that is read now
@@ -79,6 +80,8 @@ public:
     Q_INVOKABLE void reload() { load(m_path, Again); }
     Q_INVOKABLE void allowImages() { m_images.allow(); }
     Q_INVOKABLE void forgetRecent();
+    bool remembers() const;
+    void setRemembers(bool on);
     Q_INVOKABLE QUrl folder() const;
     Q_INVOKABLE QString address(int link) const; // for people to read
     Q_INVOKABLE void follow(int link);
@@ -123,6 +126,8 @@ private:
     void turn(QList<Stop> &from, QList<Stop> &to);
     bool jump(const QString &part);
     void remember(const QString &path);
+    void readRecent();
+    void keepRecent();
     void watch();
 
     std::shared_ptr<const Book> m_book;
@@ -131,6 +136,7 @@ private:
     QString m_path;
     QList<Stop> m_back, m_forward;
     QStringList m_recent;
+    QHash<QString, qint64> m_times; // of the recent ones
     Sign m_sign;
     size_t m_hash = 0;
     std::shared_ptr<std::atomic_bool> m_stop;
