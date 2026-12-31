@@ -11,8 +11,8 @@ Item {
     readonly property real track: (across ? width : height) - 4
     readonly property real thumb: Math.max(28, track * part)
     visible: part < 1
-    implicitWidth: 12
-    implicitHeight: 12
+    implicitWidth: Theme.px(12)
+    implicitHeight: Theme.px(12)
     Rectangle {
         property real thick: area.containsMouse || area.pressed ? 7 : 4
         readonly property real along: 2 + (bar.track - bar.thumb) * bar.position

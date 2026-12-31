@@ -11,6 +11,7 @@ endif()
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS Quick Svg DBus Network Widgets LinguistTools)
 find_package(Qt6 OPTIONAL_COMPONENTS Test)
+find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(KF6SyntaxHighlighting REQUIRED)
 find_package(md4c CONFIG REQUIRED) # 0.6 or later, for the footnotes
@@ -21,11 +22,11 @@ file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set(CORE src/book.h src/book.cpp src/files.h src/files.cpp src/decoder.h src/decoder.cpp src/pool.h src/pool.cpp src/images.h src/images.cpp
     src/colors.h src/colors.cpp src/reader.h src/reader.cpp src/mark.h src/mark.cpp src/page.h src/page.cpp src/access.h src/access.cpp)
-set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus Qt6::Network KF6::WindowSystem KF6::SyntaxHighlighting md4c::md4c)
+set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus Qt6::Network KF6::ConfigCore KF6::WindowSystem KF6::SyntaxHighlighting md4c::md4c)
 
 qt_add_executable(waldrich-markdown src/main.cpp)
 qt_add_qml_module(waldrich-markdown URI WaldrichMarkdown
-    SOURCES ${CORE} src/frame.h src/frame.cpp
+    SOURCES ${CORE} src/desktop.h src/desktop.cpp src/frame.h src/frame.cpp
     QML_FILES ${QML_FILES})
 target_include_directories(waldrich-markdown PRIVATE src)
 target_compile_definitions(waldrich-markdown PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
@@ -42,6 +43,11 @@ if(TARGET Qt6::Test)
     target_link_libraries(tst_markdown PRIVATE ${LIBS} Qt6::Test)
     add_test(NAME markdown COMMAND tst_markdown)
     set_tests_properties(markdown PROPERTIES TIMEOUT 180 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    qt_add_executable(tst_look EXCLUDE_FROM_ALL tests/tst_look.cpp src/desktop.h src/desktop.cpp)
+    target_include_directories(tst_look PRIVATE src)
+    target_compile_options(tst_look PRIVATE -Wall -Wextra)
+    target_link_libraries(tst_look PRIVATE Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME look COMMAND dbus-run-session -- $<TARGET_FILE:tst_look>) # on a bus of its own, away from the desktop
 endif()
 
 configure_file(data/waldrich-markdown.desktop.in ${APP_ID}.desktop @ONLY)

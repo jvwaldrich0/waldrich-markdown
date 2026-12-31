@@ -8,7 +8,7 @@ Item {
     property bool over: false
     readonly property var outline: app.reader.outline
     readonly property bool open: outline.count > 0 && app.some && (app.wide ? app.contents : over)
-    readonly property int room: 236
+    readonly property int room: Theme.px(236)
     readonly property real taken: app.wide || beside ? shown * (room + 4) : 0 // from the text
     property bool beside: app.wide // as it was when it began to close
     property real shown: open ? 1 : 0
@@ -47,7 +47,7 @@ Item {
                 required property string name
                 required property int level
                 width: ListView.view.width
-                height: 30
+                height: Theme.px(30)
                 Accessible.role: Accessible.ListItem
                 Accessible.name: name
                 Accessible.onPressAction: go()
@@ -60,7 +60,7 @@ Item {
                     text: head.name
                     textFormat: Text.PlainText
                     color: head.ListView.isCurrentItem || head.level === 1 ? Theme.text : Theme.dim
-                    font { pixelSize: 13; weight: head.level === 1 ? Font.DemiBold : Font.Normal }
+                    font { pixelSize: Theme.px(13); weight: head.level === 1 ? Font.DemiBold : Font.Normal }
                 }
                 MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: head.go() }
             }
