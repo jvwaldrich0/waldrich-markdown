@@ -6,7 +6,7 @@ Item {
     required property var page
     property bool open: false
     property bool cased: false
-    height: shown * 48
+    height: shown * (14 + Theme.px(34))
     property real shown: open ? 1 : 0
     visible: shown > 0
     enabled: open
@@ -40,7 +40,7 @@ Item {
         TextBox {
             id: what
             width: parent.width - options.width - 4
-            implicitHeight: 34
+            implicitHeight: Theme.px(34)
             radius: 10
             hint: qsTr("Find")
             atRight: false
@@ -55,7 +55,7 @@ Item {
                 visible: what.text !== ""
                 anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                 color: !bar.page.searching && !bar.page.matches ? Theme.danger : Theme.dim
-                font { pixelSize: 11; features: ({ "tnum": 1 }) }
+                font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) }
                 function number(n) { return n.toLocaleString(Qt.locale(), "f", 0); }
                 text: bar.page.searching ? "…" : !bar.page.matches ? qsTr("not found") : qsTr("%1 of %2").arg(number(bar.page.match)).arg(number(bar.page.matches))
                 Accessible.role: Accessible.StaticText

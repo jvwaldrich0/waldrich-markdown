@@ -78,10 +78,10 @@ Editing, printing, tabs, plugins, drawn formulas and diagrams, more than one doc
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, KSyntaxHighlighting 6, MD4C 0.6, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig 6, KWindowSystem 6, KSyntaxHighlighting 6, MD4C 0.6, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem syntax-highlighting md4c
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem syntax-highlighting md4c
 git clone https://github.com/jvwaldrich0/waldrich-markdown
 cd waldrich-markdown
 ./install.sh

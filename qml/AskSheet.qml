@@ -12,7 +12,7 @@ Sheet {
     property bool otherHarmful: false
     property var done: null
     property var otherwise: null
-    cardWidth: 500
+    cardWidth: Theme.px(500)
     light: true
     tint: glyph === "warning" ? Theme.warning : Theme.accent
     first: harmful ? no : end
@@ -37,7 +37,7 @@ Sheet {
         lineHeight: 1.12
         textFormat: Text.PlainText
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     Rectangle { // an address, in whole
         width: parent.width

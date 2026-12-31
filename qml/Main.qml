@@ -13,7 +13,7 @@ Window {
     property int fontSize: 16
     property bool contents: true // the panel, where there is room
     readonly property bool some: reader.path !== ""
-    readonly property bool wide: width >= 860
+    readonly property bool wide: width >= Theme.px(860)
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
     readonly property bool whole: visibility === Window.FullScreen
     readonly property bool sheetOpen: [ask, preferences, picker].some(s => s.open)
@@ -25,8 +25,8 @@ Window {
     visible: true
     width: 1000
     height: 760
-    minimumWidth: 360
-    minimumHeight: 320
+    minimumWidth: Math.max(360, Theme.px(360))
+    minimumHeight: Math.max(320, Math.min(Theme.px(320), Screen.desktopAvailableHeight * 0.9))
 
     Settings {
         property alias full: window.full
@@ -149,7 +149,7 @@ Window {
     Key { sequence: "Alt+Z"; onActivated: window.full = !window.full }
     Key { sequence: "Ctrl+,"; onActivated: preferences.open = true }
     Key { sequence: "F11"; onActivated: window.toFull(!window.whole) }
-    Key { sequence: "F10"; onActivated: window.menu(Qt.point(window.width, 44)) }
+    Key { sequence: "F10"; onActivated: window.menu(Qt.point(window.width, 16 + Theme.px(28))) }
     Key { sequence: "Escape"; enabled: !window.sheetOpen && (find.open || drawer.over || (window.whole && !page.activeFocus)); onActivated: drawer.over ? drawer.over = false : find.open ? find.hide() : window.toFull(false) }
 
     Rectangle {
@@ -168,12 +168,12 @@ Window {
                 window.startSystemMove();
         }
         onDoubleClicked: mouse => {
-            if (mouse.y < 48 && !window.whole)
+            if (mouse.y < 20 + Theme.px(28) && !window.whole)
                 window.filled ? window.showNormal() : window.showMaximized();
         }
     }
 
-    WindowButtons { x: 18; y: 17.5; window: window; visible: !window.whole }
+    WindowButtons { x: 18; y: 3.5 + Theme.px(14); window: window; visible: !window.whole }
     Row {
         id: travel
         x: window.whole ? 12 : 86
@@ -189,14 +189,14 @@ Window {
         // in the middle of the window, or of the room that is left
         x: Math.max(from, Math.min((window.width - width) / 2, from + room - width))
         y: 10
-        height: 28
+        height: Theme.px(28)
         width: Math.min(implicitWidth, room)
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideMiddle
         text: window.some ? window.reader.title : "Markdown"
         textFormat: Text.PlainText
         color: Theme.text
-        font { pixelSize: 13; weight: Font.DemiBold }
+        font { pixelSize: Theme.px(13); weight: Font.DemiBold }
     }
     Row {
         id: tools
@@ -206,10 +206,10 @@ Window {
         GlyphButton { glyph: "toc"; label: qsTr("Contents"); visible: window.reader.outline.count > 0; active: drawer.open; onClicked: window.toggleContents() }
         GlyphButton { glyph: "search"; label: qsTr("Find"); visible: window.some; active: find.open; onClicked: find.open ? find.hide() : find.show() }
         GlyphButton { glyph: "edit"; label: qsTr("Edit"); visible: window.some; onClicked: window.reader.openEditor() }
-        GlyphButton { glyph: "more-horiz"; label: qsTr("More"); onClicked: window.menu(mapToItem(null, width - 240, height + 4)) }
+        GlyphButton { glyph: "more-horiz"; label: qsTr("More"); onClicked: window.menu(mapToItem(null, width - Theme.px(240), height + 4)) }
     }
 
-    FindBar { id: find; page: page; y: 46; width: window.width }
+    FindBar { id: find; page: page; y: 18 + Theme.px(28); width: window.width }
     NoticeBar { id: notice; app: window; y: find.y + find.height; width: window.width }
 
     Rectangle {
@@ -248,14 +248,14 @@ Window {
             Behavior on opacity { NumberAnimation { duration: Theme.calm } }
             text: qsTr("One moment…")
             color: Theme.dim
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             Timer { id: slow; property bool on: false; interval: 250; running: window.reader.busy; onTriggered: on = true; onRunningChanged: if (running) on = false }
         }
         Bar { anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: 2 } visible: page.visible && part < 1; position: page.position; part: page.part; onAsked: at => page.scrollTo(at) }
         Rectangle { // where the link goes
             anchors { left: parent.left; bottom: parent.bottom; margins: 8 }
             width: Math.min(where.implicitWidth + 20, parent.width - 30)
-            height: 26
+            height: Theme.px(26)
             radius: 9
             color: Theme.dark ? "#0b0b0d" : "#2c2c30"
             border.color: Qt.rgba(1, 1, 1, 0.12)
@@ -273,7 +273,7 @@ Window {
                 text: last
                 textFormat: Text.PlainText
                 color: "#f5f5f7"
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
         }
     }
